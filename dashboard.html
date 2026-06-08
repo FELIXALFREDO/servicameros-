@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ServiCameros - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">S</div>
+            <div class="logo-text">ServiCameros</div>
+        </div>
+        
+        <ul class="nav-menu">
+            <li><a href="#" class="nav-item active"><i class="fas fa-home"></i> Dashboard (General)</a></li>
+            <li><a href="#" class="nav-item"><i class="fas fa-users"></i> CRM: Clientes</a></li>
+            <li><a href="#" class="nav-item"><i class="fas fa-microchip"></i> CRM: Domótica</a></li>
+            <li><a href="#" class="nav-item"><i class="fas fa-tools"></i> PRM: Gremios & Tickets</a></li>
+            <li><a href="#" class="nav-item"><i class="fas fa-boxes"></i> Lonja: Trasteros & Logística</a></li>
+            <li><a href="#" class="nav-item"><i class="fas fa-file-invoice-dollar"></i> Facturación</a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <header class="header">
+            <div>
+                <h1>Panel de Control Integrado</h1>
+                <p style="color: var(--text-secondary); margin-top: 5px;">Monitorización de Comarca de Cameros en tiempo real</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn"><i class="fas fa-plus"></i> Nueva Orden</button>
+                <div style="width: 40px; height: 40px; border-radius: 50%; background-color: var(--border-color); display: flex; align-items: center; justify-content: center; cursor: pointer;">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <div style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--bg-card-hover), var(--border-color)); border: 1px solid var(--brand-primary); cursor: pointer;"></div>
+            </div>
+        </header>
+
+        <!-- Bento Grid -->
+        <div class="bento-grid">
+            
+            <!-- KPI 1: Ingresos Recurrentes -->
+            <div class="bento-card card-kpi">
+                <div class="card-header">
+                    <span class="card-title"><i class="fas fa-chart-line"></i> MRR (Ingresos Recurrentes)</span>
+                </div>
+                <div class="kpi-value">€3,420</div>
+                <div class="kpi-label">Suscripciones Activas Mensuales</div>
+                <div class="kpi-trend trend-up"><i class="fas fa-arrow-up"></i> 12% vs mes anterior</div>
+            </div>
+
+            <!-- KPI 2: Suscripciones -->
+            <div class="bento-card card-kpi">
+                <div class="card-header">
+                    <span class="card-title"><i class="fas fa-shield-alt"></i> Suscriptores</span>
+                </div>
+                <div class="kpi-value" id="kpi-subs">38</div>
+                <div class="kpi-label">Hogares monitorizados</div>
+                <div class="progress-container">
+                    <div class="progress-header">
+                        <span>Objetivo Q1: 50</span>
+                        <span>76%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" style="width: 76%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KPI 3: Gremios -->
+            <div class="bento-card card-kpi">
+                <div class="card-header">
+                    <span class="card-title"><i class="fas fa-hard-hat"></i> Partners Activos</span>
+                </div>
+                <div class="kpi-value">12</div>
+                <div class="kpi-label">Gremios en el "Club ServiCameros"</div>
+                <div class="kpi-trend trend-up"><i class="fas fa-check-circle"></i> Todos disponibles hoy</div>
+            </div>
+
+            <!-- KPI 4: Tickets / Averías -->
+            <div class="bento-card card-kpi">
+                <div class="card-header">
+                    <span class="card-title"><i class="fas fa-clipboard-list"></i> Averías Activas</span>
+                </div>
+                <div class="kpi-value" style="color: var(--status-warning);">4</div>
+                <div class="kpi-label">Esperando resolución de Gremios</div>
+                <div class="kpi-trend trend-down"><i class="fas fa-exclamation-triangle"></i> 1 SLA Excedido</div>
+            </div>
+
+            <!-- CRM: Alertas Domóticas -->
+            <div class="bento-card card-alerts">
+                <div class="card-header">
+                    <span class="card-title"><i class="fas fa-broadcast-tower"></i> CRM: Alertas Domóticas en Tiempo Real</span>
+                    <button class="btn" style="padding: 0.4rem 1rem; font-size: 0.8rem; background-color: var(--bg-card-hover); border: 1px solid var(--border-color); color: var(--text-primary);">Ver Mapa</button>
+                </div>
+                <div class="data-list" id="alerts-list">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- PRM: Gestión de Tickets y Gremios -->
+            <div class="bento-card card-partners">
+                <div class="card-header">
+                    <span class="card-title"><i class="fas fa-truck-loading"></i> PRM: Órdenes en Curso</span>
+                </div>
+                <div class="data-list" id="tickets-list">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- CRM: Estado de Trasteros y Bicis (Lonja) -->
+            <div class="bento-card card-lonja">
+                <div class="card-header">
+                    <span class="card-title"><i class="fas fa-warehouse"></i> Lonja: Monetización Extra</span>
+                </div>
+                <div style="display: flex; gap: 2rem; margin-top: 1rem;">
+                    <div style="flex: 1;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <span>Trasteros Alquilados</span>
+                            <span style="color: var(--brand-primary); font-weight: bold;">8 / 10</span>
+                        </div>
+                        <div class="progress-bar-bg" style="height: 12px; margin-bottom: 15px;">
+                            <div class="progress-bar-fill" style="width: 80%"></div>
+                        </div>
+                        <p style="font-size: 0.8rem; color: var(--text-secondary);">MRR Extra: €400/mes</p>
+                    </div>
+                    <div style="flex: 1;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <span>Guarda-Bicis Ocupados</span>
+                            <span style="color: var(--brand-primary); font-weight: bold;">15 / 20</span>
+                        </div>
+                        <div class="progress-bar-bg" style="height: 12px; margin-bottom: 15px;">
+                            <div class="progress-bar-fill" style="width: 75%; background-color: var(--status-info)"></div>
+                        </div>
+                        <p style="font-size: 0.8rem; color: var(--text-secondary);">MRR Extra: €150/mes</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CRM: Últimas Suscripciones -->
+            <div class="bento-card card-subs">
+                <div class="card-header">
+                    <span class="card-title"><i class="fas fa-user-plus"></i> Últimos Suscriptores</span>
+                </div>
+                <table style="width: 100%; border-collapse: collapse; margin-top: 0.5rem; text-align: left;">
+                    <thead>
+                        <tr style="border-bottom: 1px solid var(--border-color); color: var(--text-secondary); font-size: 0.85rem;">
+                            <th style="padding-bottom: 8px;">Cliente / Pueblo</th>
+                            <th style="padding-bottom: 8px;">Paquete</th>
+                            <th style="padding-bottom: 8px;">Estado Kit</th>
+                        </tr>
+                    </thead>
+                    <tbody id="subs-list">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
